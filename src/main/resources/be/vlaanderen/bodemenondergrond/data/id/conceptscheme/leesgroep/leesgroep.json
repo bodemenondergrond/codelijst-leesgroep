@@ -1,0 +1,52 @@
+[
+    {
+        "id": "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon",
+        "type": "http://www.w3.org/2004/02/skos/core#Concept",
+        "dc.identifier": "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.cmon",
+        "inScheme": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep",
+        "notation": "cmon",
+        "prefLabel": "Bodemkoolstofmonitoring",
+        "topConceptOf": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep"
+    },
+    {
+        "id": "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte",
+        "type": "http://www.w3.org/2004/02/skos/core#Concept",
+        "dc.identifier": "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.cte",
+        "inScheme": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep",
+        "notation": "cte",
+        "prefLabel": "Conventionele en Toxische Explosieven",
+        "topConceptOf": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep"
+    },
+    {
+        "id": "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners",
+        "type": "http://www.w3.org/2004/02/skos/core#Concept",
+        "dc.identifier": "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.dovpartners",
+        "inScheme": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep",
+        "notation": "dovpartners",
+        "prefLabel": "DOV partners",
+        "topConceptOf": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep"
+    },
+    {
+        "id": "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/thkpfas",
+        "type": "http://www.w3.org/2004/02/skos/core#Concept",
+        "dc.identifier": "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.thkpfas",
+        "inScheme": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep",
+        "notation": "thkpfas",
+        "prefLabel": "Tijdelijk Handelingskader PFAS",
+        "topConceptOf": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep"
+    },
+    {
+        "id": "https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep",
+        "type": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+        "dc.identifier": "be.vlaanderen.bodemenondergrond.data.id.conceptscheme.leesgroep",
+        "definition": "Indicatie van leesgroep.",
+        "hasTopConcept": [
+            "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon",
+            "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte",
+            "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners",
+            "https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/thkpfas"
+        ],
+        "note": "Indicatie van leesgroep.",
+        "prefLabel": "Conceptschema leesgroep."
+    }
+]
