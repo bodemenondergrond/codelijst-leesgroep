@@ -19,3 +19,4 @@ src/.env
 src/utils/setenv.js
 temp/
 node_modules/
+validation/

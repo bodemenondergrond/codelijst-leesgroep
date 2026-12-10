@@ -1,4 +1,5 @@
 {
+  "provenance": {"@id": "http://purl.org/dc/terms/provenance"},  
   "collections": {
     "@type": "@id",
     "@reverse": "member"
@@ -329,5 +330,3 @@
     "@type" : "@id"
   }
 }
-
-
