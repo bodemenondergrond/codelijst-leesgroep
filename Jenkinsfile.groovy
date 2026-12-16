@@ -111,7 +111,7 @@ pipeline {
                                 skipTests: true
                     ])
                     rocketchat.send([
-                        channel       : '#dov-devs',
+                        channel       : '#dov-data',
                         message       : "LD codelijst ${env.CODELIJST} v${env.RELEASEVERSION} is released",
                         includeSummary: true
                     ])
