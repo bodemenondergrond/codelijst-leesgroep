@@ -2,19 +2,19 @@
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/2004/02/skos/core#notation> "cmon" .
-<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/2004/02/skos/core#prefLabel> "Koolstof monitoring"@nl .
+<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/2004/02/skos/core#prefLabel> "Bodemkoolstofmonitoring"@nl .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cmon> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://purl.org/dc/elements/1.1/identifier> "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.cte" .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/2004/02/skos/core#notation> "cte" .
-<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/2004/02/skos/core#prefLabel> "Conventionele en toxische explosieven"@nl .
+<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/2004/02/skos/core#prefLabel> "Conventionele en Toxische Explosieven"@nl .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/cte> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://purl.org/dc/elements/1.1/identifier> "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.dovpartners" .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/2004/02/skos/core#notation> "dovpartners" .
-<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/2004/02/skos/core#prefLabel> "dov partners"@nl .
+<https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/2004/02/skos/core#prefLabel> "DOV partners"@nl .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/thkpfas> <http://purl.org/dc/elements/1.1/identifier> "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.thkpfas" .
 <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/thkpfas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .

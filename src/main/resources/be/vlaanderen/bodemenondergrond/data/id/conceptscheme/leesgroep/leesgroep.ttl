@@ -3,14 +3,16 @@
 @prefix access_right: <http://publications.europa.eu/resource/authority/access-right/>.
 @prefix adms: <http://www.w3.org/ns/adms#>.
 @prefix assettype: <http://purl.org/adms/assettype/>.
+@prefix conceptscheme_alg: <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/>.
 @prefix conceptscheme: <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/>.
 @prefix country: <http://publications.europa.eu/resource/authority/country/>.
-@prefix datasets: <https://datasets.omgeving.vlaanderen.be/>.
+@prefix datasets: <https://datasets.bodemenondergrond.vlaanderen.be/>.
 @prefix datatheme_be: <http://vocab.belgif.be/auth/datatheme/>.
 @prefix datatheme_eu: <http://publications.europa.eu/resource/authority/data-theme/>.
 @prefix dbo: <http://dbpedia.org/ontology/>.
 @prefix dcat: <http://www.w3.org/ns/dcat#>.
 @prefix dc: <http://purl.org/dc/elements/1.1/>.
+@prefix dcmitype: <http://purl.org/dc/dcmitype/>.
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix dct: <http://purl.org/dc/terms/>.
 @prefix eurovoc: <http://eurovoc.europa.eu/>.
@@ -19,10 +21,13 @@
 @prefix formats: <http://www.w3.org/ns/formats/>.
 @prefix frequency: <http://publications.europa.eu/resource/authority/frequency/>.
 @prefix gemet: <http://www.eionet.europa.eu/gemet/concept/>.
+@prefix gml: <http://www.opengis.net/ont/gml#>.
+@prefix gsp: <http://www.opengis.net/ont/geosparql#>.
 @prefix licence: <http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/>.
-@prefix metadata: <https://data.omgeving.vlaanderen.be/ns/metadata#>.
-@prefix omg_catalog: <https://data.bodemenondergrond.vlaanderen.be/id/catalog/>.
+@prefix locn: <http://www.w3.org/ns/locn#>.
+@prefix metadata: <https://data.bodemenondergrond.vlaanderen.be/ns/metadata#>.
 @prefix omg_catalog_doc: <https://data.bodemenondergrond.vlaanderen.be/doc/catalog/>.
+@prefix omg_catalog: <https://data.bodemenondergrond.vlaanderen.be/id/catalog/>.
 @prefix omg_collection: <https://data.bodemenondergrond.vlaanderen.be/id/collection/>.
 @prefix omg_dataservice: <https://data.bodemenondergrond.vlaanderen.be/id/dataservice/>.
 @prefix omg_dataset_doc: <https://data.bodemenondergrond.vlaanderen.be/doc/dataset/>.
@@ -38,16 +43,33 @@
 @prefix omg_periodoftime: <https://data.bodemenondergrond.vlaanderen.be/id/periodoftime/>.
 @prefix omg_service: <https://data.bodemenondergrond.vlaanderen.be/id/service/>.
 @prefix omg_vcard: <https://data.bodemenondergrond.vlaanderen.be/id/vcard/>.
+@prefix org: <http://www.w3.org/ns/org#>.
 @prefix ovo: <http://data.vlaanderen.be/id/organisatie/>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
-@prefix repo: <https://repo.omgeving.vlaanderen.be/artifactory/release/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix qb: <http://purl.org/linked-data/cube#>.
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/>.
+@prefix qudt: <http://qudt.org/schema/qudt/>.
+@prefix qudt-schema: <https://qudt.org/schema/qudt/>.
+@prefix qudt-unit: <https://qudt.org/vocab/unit/>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix sd: <http://www.w3.org/ns/sparql-service-description#>.
+@prefix repo: <https://repo.omgeving.vlaanderen.be/artifactory/release/>.
+@prefix rov: <http://www.w3.org/ns/regorg#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#>.
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#>.
+@prefix sdmx-measure: <http://purl.org/linked-data/sdmx/2009/measure#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
 @prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix sosa: <http://www.w3.org/ns/sosa/>.
 @prefix spdx: <http://spdx.org/rdf/terms#>.
 @prefix ssd: <http://www.w3.org/ns/sparql-service-description#>.
+@prefix ssn: <http://www.w3.org/ns/ssn/>.
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/>.
 @prefix ts: <http://www.w3.org/ns/formats/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix unit: <http://qudt.org/vocab/unit/>.
 @prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
 @prefix void: <http://rdfs.org/ns/void#>.
 @prefix wise: <http://dd.eionet.europa.eu/vocabulary/wise/ObservedProperty/>.
@@ -58,19 +80,19 @@ concept:cmon dc:identifier "be.vlaanderen.bodemenondergrond.data.id.concept.lees
     a skos:Concept;
     skos:inScheme conceptscheme:leesgroep;
     skos:notation "cmon";
-    skos:prefLabel "Koolstof monitoring"@nl;
+    skos:prefLabel "Bodemkoolstofmonitoring"@nl;
     skos:topConceptOf conceptscheme:leesgroep.
 concept:cte dc:identifier "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.cte";
     a skos:Concept;
     skos:inScheme conceptscheme:leesgroep;
     skos:notation "cte";
-    skos:prefLabel "Conventionele en toxische explosieven"@nl;
+    skos:prefLabel "Conventionele en Toxische Explosieven"@nl;
     skos:topConceptOf conceptscheme:leesgroep.
 concept:dovpartners dc:identifier "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.dovpartners";
     a skos:Concept;
     skos:inScheme conceptscheme:leesgroep;
     skos:notation "dovpartners";
-    skos:prefLabel "dov partners"@nl;
+    skos:prefLabel "DOV partners"@nl;
     skos:topConceptOf conceptscheme:leesgroep.
 concept:thkpfas dc:identifier "be.vlaanderen.bodemenondergrond.data.id.concept.leesgroep.thkpfas";
     a skos:Concept;
