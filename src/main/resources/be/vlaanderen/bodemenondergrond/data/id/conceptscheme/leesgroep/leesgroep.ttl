@@ -105,4 +105,4 @@ conceptscheme:leesgroep dc:identifier "be.vlaanderen.bodemenondergrond.data.id.c
     skos:definition "Indicatie van leesgroep."@nl;
     skos:hasTopConcept concept:cmon, concept:cte, concept:dovpartners, concept:thkpfas;
     skos:note "Indicatie van leesgroep."@nl;
-    skos:prefLabel "Conceptschema leesgroep."@nl.
+    skos:prefLabel "Codelijst leesgroep"@nl.

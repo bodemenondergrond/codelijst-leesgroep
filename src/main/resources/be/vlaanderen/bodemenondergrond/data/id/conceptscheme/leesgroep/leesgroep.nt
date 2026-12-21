@@ -30,4 +30,4 @@
 <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> <http://www.w3.org/2004/02/skos/core#hasTopConcept> <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/dovpartners> .
 <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> <http://www.w3.org/2004/02/skos/core#hasTopConcept> <https://data.bodemenondergrond.vlaanderen.be/id/concept/leesgroep/thkpfas> .
 <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> <http://www.w3.org/2004/02/skos/core#note> "Indicatie van leesgroep."@nl .
-<https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> <http://www.w3.org/2004/02/skos/core#prefLabel> "Conceptschema leesgroep."@nl .
+<https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep> <http://www.w3.org/2004/02/skos/core#prefLabel> "Codelijst leesgroep"@nl .

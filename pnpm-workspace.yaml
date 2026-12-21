@@ -1,2 +1,4 @@
 allowBuilds:
   classic-level: false
+overrides:
+  tinymce-next: npm:tinymce@6.8.3
