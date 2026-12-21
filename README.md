@@ -1,66 +1,94 @@
-# codelijst-betrouwbaarheid
+# codelijst-leesgroep
 
 ## Samenvatting
 
-De codelijst 'betrouwbaarheid' bevat eenduidige benamingen van ...
-
+De codelijst 'leesgroep' bevat de systeem-leesgroepen van Databank Ondergrond Vlaanderen (DOV): groepen van organisaties die leestoegang hebben tot specifieke DOV-gegevens.
+De lijst wordt gepubliceerd als SKOS concept scheme via Linked Data op https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/leesgroep.
 
 ## Projectinhoud
-In dit project worden de bron bestanden en de verschillende verspreidingsvormen van de codelijst beheerd.
-Het project bevat ook tools om deze lijst te beheren en om te zetten naar webformaten.
 
-## Gebruik
+In dit project worden het bronbestand en de verschillende verspreidingsvormen van de codelijst beheerd.
+Het project bevat ook de scripts om de lijst om te zetten naar webformaten.
 
-### Versienummer in pom.xml bestand
-Het version element in het pom.xml bestand bevat het 'SNAPSHOT'-versienummer van de nieuwe release waarop gewerkt wordt.
-Voorbeeld: Indien '1.0.0' de huidige release is en '2.0.0' is het versienummer van de nieuwe release waarop gewerkt wordt, dan is '2.0.0-SNAPSHOT' het versienummer in het pom.xml bestand.
-### Wijzigingen aan de codelijst doorvoeren
-Pas het bron CSV bestand van de codelijst aan (src/source/codelijst_source.csv).
+| Pad | Inhoud |
+| --- | --- |
+| `src/source/codelijst-source.csv` | bronbestand van de codelijst |
+| `src/source/config.yml` | configuratie: paden, prefixen en metadata (DCAT) |
+| `src/source/context.json` | JSON-LD context: mapping van de csv-kolommen naar RDF |
+| `src/main/resources/.../conceptscheme/leesgroep/` | gegenereerde verspreidingsvormen: ttl, nt, jsonld, json, csv, parquet en xsd |
+| `src/main/resources/.../ontology/leesgroep-ap-constraints/` | applicatieprofiel (SHACL) waartegen de codelijst gevalideerd wordt |
 
-Voorbeeld: Voeg een definitie van een nieuwe code in de codelijst toe.
+## Vereisten
 
-### Genereer de verspreidingsvormen van de codelijst
+- Node.js (zie `node.version` in `pom.xml`)
+- pnpm 11.6.0 (zie `packageManager` in `package.json`), bijvoorbeeld via `corepack enable`
+- Maven, voor een volledige build
 
-#### csv-source naar rdf, jsonld, csv, xsd, excel
+Installeer de libraries met:
 
 ```
-cd $PROJECT_HOME/src/
-node 01_codelijst_skos_from_csv.js
+pnpm install --frozen-lockfile
 ```
 
-Dit script gaat het bron CSV bestand omzetten naar een SKOS lijst in verschillende RDF formaten, een CSV bestand, een excel en een xsd enum.
-Het JSONLD context bestand van de codelijst (src/source/context.json) en de yaml (src/source/config.yml) bevatten de mapping van CSV naar RDF.
+Gebruik geen `npm install`: de versies liggen vast in `pnpm-lock.yaml`.
 
-### Voorbereiding release
-#### Valideer het versienummer
-Het version element in het pom.xml bestand staat op het 'SNAPSHOT'-versienummer van de komende release.
-Voorbeeld: Indien '2.0.0' het versienummer is van de nieuwe release die gemaakt wordt, dan is '2.0.0-SNAPSHOT' het versienummer in het pom.xml bestand.
+## Wijzigingen aan de codelijst doorvoeren
 
-### Commit/push de wijzigingen
-Geef steeds een duidelijke commit boodschap mee (i.e vermelding van de gelogde issues die zijn opgelost).
+1. Pas het bronbestand `src/source/codelijst-source.csv` aan. Zorg dat elke rij evenveel kolommen heeft als de hoofding.
+2. Genereer de verspreidingsvormen:
 
+   ```
+   pnpm run create_skos
+   ```
 
-### run een maven build ( testen worden uitgevoerd en metadata aangemaakt)
+   Dit zet de csv om naar SKOS en schrijft ttl, nt, jsonld, json, csv, parquet en een xsd-enumeratie naar `src/main/resources`.
+   De RDF wordt eerst gevalideerd tegen het applicatieprofiel. Als de validatie faalt, wordt er niets geschreven en staat het rapport in `validation/`.
+3. Commit het bronbestand samen met de gegenereerde bestanden. Vermeld in de commitboodschap het Jira-ticket.
+
+Jenkins genereert de bestanden bij elke build opnieuw uit `src/source` en laat de build falen als ze afwijken van wat gecommit is.
+Commit dus nooit een gewijzigd bronbestand zonder de bestanden opnieuw te genereren.
+
+Een kolom in de csv komt alleen in de output terecht als ze in `context.json` gemapt is en als het applicatieprofiel het bijhorende predicaat toelaat.
+
+## Metadata
+
 ```
-cd $PROJECT_HOME
+pnpm run create_metadata
+```
+
+Dit maakt de DCAT-metadata (catalogus en dataset, met alle releases uit Artifactory) en een ODCS-datacontract aan in `temp/`.
+De teksten komen uit het blok `metadata` in `src/source/config.yml`. `temp/` staat in `.gitignore`: Maven verpakt de metadata bij de build.
+
+## Versienummer
+
+Het `version`-element in `pom.xml` bevat het SNAPSHOT-versienummer van de volgende release.
+Voorbeeld: is `0.1.0` de huidige release, dan staat er `0.1.1-SNAPSHOT`.
+
+## Build en release
+
+Elke push start een build in Jenkins (`Jenkinsfile.groovy`). Maven installeert daarbij node en pnpm, genereert de SKOS-bestanden en de metadata, en controleert of de gegenereerde bestanden overeenkomen met wat gecommit is.
+Een build van `main` zet het resultaat bovendien in Artifactory.
+
+Lokaal een volledige build draaien:
+
+```
 mvn clean install
 ```
 
-## Dependencies
+Een release start je in Jenkins door een build van `main` te starten met de release-parameter.
+Jenkins verhoogt dan het versienummer, maakt de tag, zet de release-jars in Artifactory en meldt de release in Rocket.Chat (`#dov-data`).
 
-**_nodejs_**
+## Publicatie in Virtuoso
 
-### Installeer nodejs en npm
-```
-apt-get install node
-apt-get install npm
-```
+`src/99_deploy_latest.js` haalt de laatste release uit Artifactory en zet die in de named graph
+`https://data.bodemenondergrond.vlaanderen.be/id/graph/codelijst-leesgroep`.
+Een wijziging die nog niet gereleased is, wordt dus niet gepubliceerd.
 
-### Installeer libraries in package.json
-```
-cd $PROJECT_HOME
-/usr/bin/node /usr/lib/node_modules/npm/bin/npm-cli.js install --scripts-prepend-node-path=auto
-```
+1. Zet `omgeving` in `src/99_deploy_latest.js` op `on` (ontwikkel), `oe` (oefen) of `pr` (productie). Commit deze wijziging niet.
+2. Voer uit:
 
-### Release
-Release het overeenkomstige codelijsten project in Bamboo. Zie https://www.milieuinfo.be/bamboo/browse/CODELIJST
+   ```
+   pnpm run deploy
+   ```
+
+De credentials worden door `src/utils/setenv.js` in `src/.env` gezet. Beide bestanden staan in `.gitignore`.
