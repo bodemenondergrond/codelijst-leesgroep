@@ -13,7 +13,6 @@ skos:
   jsonld: .jsonld
   xsd: .xsd
   csv: .csv
-  xlsx: .xlsx
   rdf_xml: .rdf
   nt: .nt
   parquet: .parquet
@@ -86,8 +85,8 @@ metadata :
   dataset :
     provenance:
       label: "Deze codelijst beschrijft de leesgroepen"
-    title: "Dataset van de codelijst van bodem en ondergrond."
-    description: "Deze dataset bevat de codelijst van dragers voor het Chemische Stoffen en Omgevingsparameters-Register (CSOR) van de Vlaamse overheid, Departement Omgeving. Een drager beschrijft het medium waarin het kenmerk geobserveerd wordt. De codelijst bevat 11 dragers gepubliceerd als SKOS concept scheme via Linked Data."
+    title: "Dataset van de codelijst leesgroep."
+    description: "Deze dataset bevat de codelijst leesgroep: de groepen van organisaties die leestoegang hebben tot specifieke gegevens in Databank Ondergrond Vlaanderen (DOV). De codelijst bevat 4 leesgroepen gepubliceerd als SKOS concept scheme via Linked Data."
     temporal : https://data.omgeving.vlaanderen.be/id/periodoftime/dataset_omg
     type : http://www.w3.org/ns/dcat#Dataset
   distribution :
@@ -97,15 +96,9 @@ metadata :
       mediaType: https://www.iana.org/assignments/media-types/application/vnd.apache.parquet
       format: http://publications.europa.eu/resource/authority/file-type/PARQUET
       type: http://www.w3.org/ns/dcat#Distribution
-    xlsx:
-      title: "Codelijst van leesgroepen methodes, geserialiseerd als excel-formaat."
-      description: "Codelijst van xy methodes, geserialiseerd als excel bestand."
-      mediaType: https://www.iana.org/assignments/media-types/application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
-      format: http://publications.europa.eu/resource/authority/file-type/XLSX
-      type: http://www.w3.org/ns/dcat#Distribution
     csv :
-      title: "Codelijst van leesgroepen methodes, geserialiseerd als excel-formaat."
-      description: "Codelijst van xy methodes, geserialiseerd als csv bestand."
+      title: "Codelijst van leesgroepen, geserialiseerd als csv-formaat."
+      description: "Codelijst van leesgroepen, geserialiseerd als csv bestand."
       mediaType : https://www.iana.org/assignments/media-types/text/csv
       format : http://publications.europa.eu/resource/authority/file-type/CSV
       type : http://www.w3.org/ns/dcat#Distribution
@@ -122,14 +115,14 @@ metadata :
       format: http://publications.europa.eu/resource/authority/file-type/JSON
       type: http://www.w3.org/ns/dcat#Distribution
     ttl:
-      title: "Codelijst van leesgroepen geserialiseerd als turtle-formaat."
+      title: "Codelijst van leesgroepen, geserialiseerd als turtle-formaat."
       description: "Codelijst van leesgroepen, geserialiseerd als turtle bestand."
       mediaType: https://www.iana.org/assignments/media-types/text/turtle
       format: http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE
       type : http://www.w3.org/ns/dcat#Distribution
     xsd:
-      title: "Codelijst van leesgroepen geserialiseerd als turtle-formaat."
-      description: "Codelijst van leesgroepen, geserialiseerd als turtle bestand."
+      title: "Codelijst van leesgroepen, geserialiseerd als xsd-formaat."
+      description: "Codelijst van leesgroepen, geserialiseerd als xsd bestand."
       mediaType: https://www.iana.org/assignments/media-types/application/rdf+xml
       format: http://publications.europa.eu/resource/authority/file-type/RDF_XML
       type: http://www.w3.org/ns/dcat#Distribution
